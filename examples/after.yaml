@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Construction Site API
+  version: 2.0.0
+paths:
+  /projects:
+    post:
+      summary: Create a construction project
+      requestBody:
+        $ref: '#/components/requestBodies/Project'
+      responses:
+        '201':
+          description: Project created
+  /health:
+    get:
+      summary: Check service health
+      responses:
+        '200':
+          description: Service is healthy
+components:
+  requestBodies:
+    Project:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Project'
+  schemas:
+    Project:
+      type: object
+      required: [name, owner_id]
+      properties:
+        name:
+          type: string
+        owner_id:
+          type: string
